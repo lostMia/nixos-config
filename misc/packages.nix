@@ -91,8 +91,7 @@
     # gnome-themes-extra
     gnome-keyring
     gimp
-    vscode
-    # jetbrains.idea-community-bin
+    # vscode
     unstable.jetbrains.idea
     # jetbrains.clion
     awscli2
@@ -163,7 +162,6 @@
     losslesscut-bin
     wireguard-tools
     wireguard-ui
-    nixos-anywhere
     platformio-core
     openocd
     gamemode
@@ -175,8 +173,6 @@
     qbittorrent
     comic-mono
     comic-relief
-    cum # because..... because? okay?
-    # packages.waybar-timer
     obs-studio
     kdePackages.kdenlive
     unstable.jrnl
@@ -194,7 +190,6 @@
     unixodbc
     unixodbcDrivers.msodbcsql18
     ripgrep
-    teamviewer
 
     # Audio
     pavucontrol
