@@ -63,6 +63,7 @@
     unstable = import nixpkgs-unstable {
       system = "x86_64-linux";
       config.allowUnfree = true;
+      config.allowInsecurePredicate = pkg: nixpkgs-unstable.lib.getName pkg == "ventoy";
     };
     very-unstable = import nixpkgs-very-unstable {
       system = "x86_64-linux";
@@ -74,7 +75,6 @@
     specialArgs = {
       inherit inputs self stable unstable very-unstable nur;
       system = "x86_64-linux";
-      pkgs = stable;
     };
   in {
     # Collection of NixOS System Configurations.

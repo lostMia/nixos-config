@@ -1,5 +1,6 @@
 {pkgs, ...}: {
   networking.hostName = "minimal";
+  nixpkgs.hostPlatform = "x86_64-linux";
 
   imports = [
     # ../hardware/framework-13.nix

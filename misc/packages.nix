@@ -20,11 +20,6 @@
     wget
     fish
     firefox-bin
-    # firefox-unwrapped
-    # firefox
-    # firefox-esr
-    # firefox-bin-unwrapped
-    # unstable.flameshot
     libsForQt5.qt5.qttools
     libsForQt5.qt5.qtsvg
     libsForQt5.qt5.qtbase
@@ -60,7 +55,6 @@
     thunar
     nautilus
     killall
-    # libreoffice-qt6-still
     libreoffice-fresh
     onlyoffice-desktopeditors
     rustup
@@ -88,12 +82,9 @@
     gtk2
     gtk3
     gtk4
-    # gnome-themes-extra
     gnome-keyring
     gimp
-    # vscode
     unstable.jetbrains.idea
-    # jetbrains.clion
     awscli2
     very-unstable.codex
 
@@ -190,6 +181,7 @@
     unixodbc
     unixodbcDrivers.msodbcsql18
     ripgrep
+    unstable.ventoy
 
     # Audio
     pavucontrol
