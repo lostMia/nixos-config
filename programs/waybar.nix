@@ -4,23 +4,29 @@
   ...
 }: let
   criticalUsage = 90;
+  lavender = "#b4befe";
+  mauve = "#cba6f7";
+  cyan = "#89dceb";
+  peach = "#fab387";
+  foreground = "#edebf2";
+
   statusColors = {
     pulseaudio = "#f5c2e7";
     custom-gpu = "#eba0ac";
     memory = "#e78284";
-    cpu = "#fab387";
+    cpu = peach;
     temperature = "#f9e2af";
     battery = "#a6e3a1";
-    custom-power-usage = "#89dceb";
-    disk = "#b4befe";
+    custom-power-usage = cyan;
+    disk = lavender;
   };
   drawerColors = {
     custom-options = "@accent";
-    user = "#b4befe";
-    idle_inhibitor = "#89dceb";
+    user = lavender;
+    idle_inhibitor = cyan;
     custom-quit = "#a6e3a1";
     custom-lock = "#f9e2af";
-    custom-reboot = "#fab387";
+    custom-reboot = peach;
     custom-power = "#e78284";
   };
   # Custom modules receive hover on the box around their label.
@@ -44,15 +50,15 @@
     }
   '';
   workspaceColors = [
-    "#b4befe"
-    "#89dceb"
+    lavender
+    cyan
     "#a6e3a1"
     "#f9e2af"
-    "#fab387"
+    peach
     "#e78284"
     "#eba0ac"
     "#f5c2e7"
-    "#cba6f7"
+    mauve
     "#ffffff"
   ];
   workspaceStyle = number: color: ''
@@ -211,17 +217,19 @@ in {
           calendar = {
             mode = "year";
             mode-mon-col = 3;
+            iso8601 = true;
             weeks-pos = "right";
             on-scroll = 1;
             format = {
-              months = "<span color='#ffead3'><b>{}</b></span>";
-              days = "<span color='#ecc6d9'>{}</span>";
-              weeks = "<span color='#99ffdd'>{:%V}</span>";
-              weekdays = "<span color='#ffcc66'>{}</span>";
-              today = "<span color='${primaryColor}'><b><u>{}</u></b></span>";
+              months = "<span foreground='${mauve}' weight='bold'>{}</span>";
+              weekdays = "<span foreground='${lavender}'>{}</span>";
+              weeks = "<span foreground='${cyan}'>{:%V}</span>";
+              days = "<span foreground='${foreground}'>{}</span>";
+              today = "<span foreground='#000000' background='${primaryColor}' weight='bold'>{}</span>";
             };
           };
           actions = {
+            on-click-middle = "shift_reset";
             on-click-right = "mode";
             on-scroll-up = "shift_up";
             on-scroll-down = "shift_down";
@@ -401,7 +409,7 @@ in {
 
       window#waybar {
         background: transparent;
-        color: #edebf2;
+        color: ${foreground};
       }
 
       #workspaces, #title, #clock, #tray, #pulseaudio, #hardware, #power, #disk,
@@ -451,9 +459,9 @@ in {
         border-radius: 20px;
         padding: 0 2px;
       }
-      #tray widget:hover > image { background-color: #cba6f7; }
+      #tray widget:hover > image { background-color: ${mauve}; }
 
-      #title:hover, #clock:hover { background: #edebf2; }
+      #title:hover, #clock:hover { background: ${foreground}; }
       #title:hover #window, #clock:hover { color: #101014; }
 
       #title { padding-left: 6px; }
@@ -486,11 +494,13 @@ in {
       ${lib.concatStringsSep "\n" (lib.mapAttrsToList buttonStyle (statusColors // drawerColors))}
 
       tooltip {
-        background: @surface;
-        color: #edebf2;
+        background: #171717;
+        color: ${foreground};
         border: 1px solid @outline;
-        border-radius: 10px;
+        border-radius: 12px;
       }
+
+      tooltip label { padding: 5px 9px; }
     '';
   };
 }
