@@ -13,16 +13,18 @@ index bd25205..ee6eeaa 100644
    --uc-inverted-colour:           #FAFAFC;
    --uc-muted-colour:              #AAAAAC;
    --uc-accent-colour:             var(--uc-identity-colour-purple);
-@@ -49,8 +49,11 @@
+@@ -49,8 +49,13 @@
  }}
  
  
 -
 -
-+/* Fix according to https://fedidat.com/640-dark-newtab-firefox/ */
-+#browser vbox#appcontent tabbrowser, #content, #tabbrowser-tabpanels, 
-+browser[type=content-primary],browser[type=content] > html {
-+    background: #1E1E1E !important
++:root {
++  --toolbox-background-image: none !important;
++  --toolbox-background-color: var(--uc-base-colour) !important;
++  --toolbox-background-color-inactive: var(--uc-base-colour) !important;
++  --toolbar-background-color: var(--uc-base-colour) !important;
++  --tabpanel-background-color: var(--uc-base-colour) !important;
 +}
  
  
@@ -77,3 +79,13 @@ index 94e4b41..6f53d4a 100644
    #PersonalToolbar {
  
      order: var(--uc-toolbar-position);
+diff --git a/chrome/userContent.css b/chrome/userContent.css
+new file mode 100644
+--- /dev/null
++++ b/chrome/userContent.css
+@@ -0,0 +1,5 @@
++@-moz-document url("about:blank"), url("about:newtab") {
++  @media (prefers-color-scheme: dark) {
++    :root, body { background-color: #1E1E1E !important; }
++  }
++}
