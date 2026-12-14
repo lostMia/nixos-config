@@ -7,13 +7,14 @@
   lavender = "#b4befe";
   mauve = "#cba6f7";
   cyan = "#89dceb";
+  red = "#e78284";
   peach = "#fab387";
   foreground = "#edebf2";
 
   statusColors = {
     pulseaudio = "#f5c2e7";
     custom-gpu = "#eba0ac";
-    memory = "#e78284";
+    memory = red;
     cpu = peach;
     temperature = "#f9e2af";
     battery = "#a6e3a1";
@@ -27,7 +28,7 @@
     custom-quit = "#a6e3a1";
     custom-lock = "#f9e2af";
     custom-reboot = peach;
-    custom-power = "#e78284";
+    custom-power = red;
   };
   # Custom modules receive hover on the box around their label.
   hover = name:
@@ -55,7 +56,7 @@
     "#a6e3a1"
     "#f9e2af"
     peach
-    "#e78284"
+    red
     "#eba0ac"
     "#f5c2e7"
     mauve
@@ -86,6 +87,7 @@ in {
         modules-left = [
           "group/options"
           "sway/workspaces"
+          "custom/notification"
           "group/title"
         ];
         modules-center = [
@@ -98,6 +100,26 @@ in {
           "group/power"
           "disk"
         ];
+
+        "custom/notification" = {
+          exec = ''
+            swaync-client --subscribe-waybar | jq --unbuffered -c '
+              .alt |= sub("inhibited-"; "") |
+              .text |= if tonumber > 1 then . else "" end
+            '
+          '';
+          exec-on-event = false;
+          return-type = "json";
+          format = "<span letter_spacing='12288'>{icon}</span><span size='65%' rise='5800' weight='bold'>{text}</span>";
+          format-icons = {
+            none = "󰂜";
+            notification = "󰂚";
+            dnd-none = "󰪑";
+            dnd-notification = "󰂛";
+          };
+          on-click = "swaync-client --toggle-panel";
+          on-click-right = "swaync-client --toggle-dnd";
+        };
 
         "group/title" = {
           orientation = "horizontal";
@@ -413,7 +435,7 @@ in {
       }
 
       #workspaces, #title, #clock, #tray, #pulseaudio, #hardware, #power, #disk,
-      #custom-options, #user, #idle_inhibitor, #session {
+      #custom-options, #user, #idle_inhibitor, #session, #custom-notification {
         background: @surface;
         border: 2px solid @outline;
         border-radius: 20px;
@@ -421,8 +443,8 @@ in {
         padding: 0 15px;
       }
 
-      #workspaces, #title, #hardware, #power, #session {
-        padding: 0;
+      #workspaces, #hardware, #power, #session {
+        padding: 0 6px;
       }
 
       /* Keep the top two pixels inside each module's pointer area. */
@@ -464,7 +486,7 @@ in {
       #title:hover, #clock:hover { background: ${foreground}; }
       #title:hover #window, #clock:hover { color: #101014; }
 
-      #title { padding-left: 6px; }
+      #title { padding: 0 0 0 6px; }
       #window.wayland { color: #ccffcc; }
       .empty #window.wayland { color: inherit; }
       #window.xwayland { color: #ffcccc; }
@@ -480,12 +502,20 @@ in {
       #session .module, #idle_inhibitor {
         font-family: "Hack Nerd Font Propo";
       }
-      #session .module { min-width: 24px; }
+      #session .module, #custom-notification { min-width: 24px; }
+      #custom-notification { font-family: "Hack Nerd Font"; }
       #idle_inhibitor { min-width: 39px; }
 
-      #custom-options, #user, #idle_inhibitor {
+      #custom-options, #user, #idle_inhibitor, #custom-notification {
         padding: 0 10px;
       }
+
+      #custom-notification.dnd-none, #custom-notification.dnd-notification,
+      #custom-notification.dnd-inhibited-none, #custom-notification.dnd-inhibited-notification {
+        color: ${red};
+        border-color: ${red};
+      }
+      box:hover > #custom-notification { background-color: #313034; }
 
       #custom-options {
         border-color: @accent;
