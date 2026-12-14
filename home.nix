@@ -8,6 +8,7 @@
     ./programs/git.nix
     ./programs/alacritty.nix
     ./programs/fish.nix
+    ./programs/neovim.nix
     ./programs/waybar.nix
     ./programs/shikane.nix
     ./programs/sway.nix
