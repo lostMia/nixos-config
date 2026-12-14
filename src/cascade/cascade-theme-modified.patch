@@ -84,7 +84,7 @@ new file mode 100644
 --- /dev/null
 +++ b/chrome/userContent.css
 @@ -0,0 +1,5 @@
-+@-moz-document url("about:blank"), url("about:newtab") {
++@-moz-document url("about:blank"), url("about:newtab"), url("chrome://browser/content/blanktab.html") {
 +  @media (prefers-color-scheme: dark) {
 +    :root, body { background-color: #1E1E1E !important; }
 +  }
