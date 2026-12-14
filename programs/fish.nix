@@ -6,8 +6,6 @@
       set -x UUID_BACKUP "1D15-EA5E"
       set -x UUID_BACKUP2 "2D15-EA5E"
 
-      eval (dircolors -c ~/.config/nixos/resources/.dircolors)
-
       export VISUAL=neovide
       export EDITOR=$VISUAL
       #export NIX_LD="$(nix-build '<nixpkgs>' -A nix-ld)/bin/nix-ld"

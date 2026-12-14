@@ -1,5 +1,6 @@
 {
   config,
+  lib,
   pkgs,
   ...
 }: let
@@ -24,6 +25,17 @@ in {
     comic-mono
     comic-relief
   ];
+
+  programs.dircolors = {
+    enable = true;
+    enableFishIntegration = true;
+    settings = lib.mkForce {}; # The template already contains the full colour database.
+    extraConfig = let
+      channel = offset: toString (lib.fromHexString (builtins.substring offset 2 primaryColor));
+      rgb = lib.concatMapStringsSep ";" channel [1 3 5];
+    in
+      builtins.replaceStrings ["@primaryRGB@"] [rgb] (builtins.readFile ../resources/.dircolors);
+  };
 
   fonts.fontconfig.enable = true;
 
