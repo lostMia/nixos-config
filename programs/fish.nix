@@ -10,11 +10,8 @@
       export EDITOR=$VISUAL
       #export NIX_LD="$(nix-build '<nixpkgs>' -A nix-ld)/bin/nix-ld"
 
-      # pay-respects fish | source
       zoxide init fish | source
-      # any-nix-shell fish --info-right | source
 
-      #echo -e "\e[1m/ᐠ - ˕ -マ"
       echo -e "\e[1m ᨐ "
     '';
 
@@ -22,79 +19,49 @@
       "flex" = "fastfetch | dotacat";
       "neofetch" = "fastfetch";
       "c" = "cd .."; # thanks sebi
-      "n" = "neovide";
-      "bored" = "fortune | cowsay | dotacat -p 1.5";
-      "wise" = "fortune | cowsay | wl-copy";
       "ff" = "nvim ~/.config/nixos/programs/fish.nix";
       "hib" = "systemctl hibernate && exit";
+      "sd" = "shutdown now";
+      "rb" = "reboot";
       "grub-update" = "sudo grub-mkconfig -o /boot/grub/grub.cfg";
       "virt" = "sudo systemctl start libvirtd.socket libvirtd libvirtd.service";
       "m" = "math";
-      "noran" = "setarch x86_64 -R /run/current-system/sw/bin/fish";
       "conf" = "nvim ~/.config/nixos/programs/sway.nix";
-      "mpm" = "~/.config/nixos/scripts/mpm.sh";
-      "rank-mirrors" = "curl -s 'https://archlinux.org/mirrorlist/?country=DE&country=GB&country=AT&protocol=https&use_mirror_status=on' | sed -e 's/^#Server/Server/' -e '/^#/d' | rankmirrors -n 5 -";
-      "bat" = "cat /sys/class/power_supply/BAT1/capacity";
-      "bs" = "cat /sys/class/power_supply/BAT1/status";
-      "bl" = "sudo ectool fwchargelimit";
       "mirror" = "wl-mirror 'eDP-1' & disown & exit";
-      "dockerstart" = "sudo systemctl start docker";
-      "dockerstop" = "sudo systemctl stop docker.socket docker.service";
       "fixtime" = "sudo timedatectl set-timezone Europe/Vienna; sudo timedatectl set-ntp true";
       "fixteams" = "sudo timedatectl set-local-rtc 0";
       "fixscreen" = "swaymsg 'output * dpms off' && sleep 1 && swaymsg 'output * dpms on'";
-      "sd" = "shutdown now";
-      "rb" = "reboot";
       "fixwifi" = "sudo modprobe -r mt7921e && sudo modprobe mt7921e";
       "lorem" = "tr -dc a-z1-4 </dev/urandom | tr 1-2 ' \n' | awk 'length==0 || length>50' | tr 3-4 ' ' | sed 's/^ *//' | cat -s | sed 's/ / /g' |fmt";
-      "utf" = "python ~/Documents/PyProjects/UTF-Message-Encoder-Decoder/UTF16.py";
       "drain" = "stress --cpu 16 --io 4 --vm 5";
-      "nv" = "neovide";
       "py" = "/run/current-system/sw/bin/python";
       "r" = "~/.config/nixos/scripts/repeat.fish";
-      "eoc" = "~/.config/nixos/scripts/execute_on_change.fish";
-      "mon" = "sudo airmon-ng check kill; sudo airmon-ng start wlan0; sleep 1; sudo airodump-ng -w ~/Work/Network/Capture.cap wlan0mon";
-      "monstop" = "sudo airmon-ng stop wlan0mon; sudo systemctl start NetworkManager";
-      "snake" = "putty -serial /dev/ttyACM0 -sercfg 921600,8,n,1,N -fn 'client:Hack Nerd Font 14' & disown & exit";
-      "ser" = "putty -serial /dev/ttyUSB0 -sercfg 115200,8,n,1,N -fn 'client:Hack Nerd Font 14' & disown & exit";
       "raspi" = "ssh lostmia@192.168.1.66 -p 22122 -i ~/.ssh/raspi";
       "server" = "ssh mia@192.168.1.166 -p 22122 -i ~/.ssh/server";
       "update" = "update.sh";
       "int" = "ping 1.1.1.1";
-      "todo" = "nvim ~/Documents/todo.md";
+      "td" = "nvim ~/Documents/todo.md";
       "sa" = "libreoffice ~/Documents/Diplomarbeit/Stundenanzahl.ods & disown & exit";
       "ala" = "alacritty & disown";
-      "timer" = "~/.config/nixos/scripts/waybar-timer.sh";
-      "hollywood" = "sudo systemctl start docker; sudo docker run --rm -it bcbcarl/hollywood";
-      "bridge" = "sudo ip link add name br0 type bridge; sudo ip link set br0 up; sudo ip link set enp195s0f3u1 master br0; sudo ip address add dev br0 10.255.255.80/24";
       "nixc" = "~/.config/nixos/scripts/nix_rebuild.sh";
       "nixr" = "sudo nixos-rebuild switch --flake ~/.config/nixos/#ming --impure";
-      # generate on-the-fly automatic rebuild (for) nixOS
-      "goarnix" = "sudo nixos-rebuild switch --flake ~/.config/nixos";
       "homer" = "home-manager switch --flake ~/.config/nixos --impure";
       "backup" = "~/.config/nixos/scripts/backup.sh & disown";
       "ledoff" = "sudo ectool led power off";
       "ledon" = "sudo ectool led power auto";
       "lednormal" = "sudo ectool led power auto";
       "tty" = "ls /dev/tty*";
-      "f" = "fuck";
-      "getinput" = "bash ~/.config/nixos/scripts/get_aoc_input.sh";
       "ai" = "ollama run llama3.2";
       "where" = "grep -ri";
       "picker" = "set -x message (hyprpicker -a) && notify-send -u low $message";
       "!!" = "history | head -n 1 | wl-copy";
       "projinit" = "~/.config/nixos/scripts/project_init.sh";
-      "w" = "python ~/.config/nixos/scripts/w.py";
       "pi" = "curl https://ipseeker.io -s | cut -d'\"' -f 4 "; # Get the public ip
       "vpne" = "sudo systemctl start wg-quick-home.service";
       "vpnd" = "sudo systemctl stop wg-quick-home.service";
       "ns" = "nix-shell -p";
-      "quote" = "bash ~/.config/nixos/scripts/edit_zitate.sh";
       "gs" = "git status";
       "menu" = "bash ~/.config/nixos/scripts/menu.sh";
-      "enc" = "openssl rand -out key.bin 512 && gpg --symmetric --pinentry-mode loopback --passphrase-file key.bin";
-      "dec" = "gpg --pinentry-mode loopback --passphrase-file key.bin";
-      "aiby" = "~/.config/nixos/scripts/aiby.sh";
       "nix-cleanup" = "~/.config/nixos/scripts/cleanup.sh";
       "wsetup" = "~/.config/nixos/scripts/wsetup.sh";
     };
