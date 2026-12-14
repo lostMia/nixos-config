@@ -118,8 +118,13 @@
     home-manager.enable = true;
     eza = {
       enable = true;
+      enableFishIntegration = true;
+      icons = "auto";
       extraOptions = [
         "-g"
+        "--short-nix"
+        "--header"
+        "--hyperlink=auto"
       ];
     };
   };
