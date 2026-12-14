@@ -1,6 +1,7 @@
 {...}: {
   programs.waybar = {
     enable = true;
+    systemd.enable = true;
     settings = {
       mainbar = {
         layer = "top";
@@ -261,7 +262,6 @@
         "disk" = {
           interval = 60;
           format = "󰋊 {percentage_used:2}%";
-          path = "/";
         };
 
         "custom/power-usage" = {

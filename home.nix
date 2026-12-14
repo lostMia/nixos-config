@@ -1,6 +1,6 @@
 {
   pkgs,
-  nur,
+  unstable,
   ...
 }: {
   imports = [
@@ -36,11 +36,31 @@
     dracula-qt5-theme
     dracula-theme
     mariadb
-    # # configuration. For example, this adds a command 'my-hello' to your
-    # # environment:
-    # (pkgs.writeShellScriptBin "my-hello" ''
-    #   echo "Hello, ${config.home.username}!"
-    # '')
+
+    # Desktop applications and tools
+    nautilus
+    thunar
+    baobab
+    galculator
+    feh
+    networkmanagerapplet
+    pavucontrol
+    pwvucontrol
+    rofi
+    nwg-displays
+    unstable.shikane
+    unstable.swayosd
+    autotiling
+    sway-audio-idle-inhibit
+    swayidle
+    woomer
+    wl-clipboard
+    wl-mirror
+    wayfreeze
+    grim
+    slurp
+    satty
+    hyprpicker
   ];
 
   # Home Manager is pretty good at managing dotfiles. The primary way to manage

@@ -5,6 +5,7 @@
 }: {
   programs.git = {
     enable = true;
+    package = null; # NixOS also needs Git for flake rebuilds.
     lfs.enable = true;
     settings = {
       user = {

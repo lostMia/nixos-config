@@ -1,7 +1,6 @@
 {
   inputs,
   pkgs,
-  nur,
   unstable,
   very-unstable,
   ...
@@ -18,41 +17,21 @@
     neovide
     vim
     wget
-    fish
     firefox-bin
-    qt5.qttools
-    qt5.qtsvg
-    qt5.qtbase
-    wl-clipboard
     zoxide
     kitty
     bash
-    waybar
-    autotiling
     unstable.signal-desktop
     # electron-bin
     unstable.vesktop
-    power-profiles-daemon
     brightnessctl
     alejandra
     git
-    git-lfs
     git-credential-manager
     gcc
-    rofi
     unstable.teams-for-linux
-    wayland
-    woomer
-    xdg-utils
     glib
-    grim
-    slurp
-    unstable.shikane
-    networkmanagerapplet
-    blueman
     fw-ectool
-    thunar
-    nautilus
     killall
     libreoffice
     onlyoffice-desktopeditors
@@ -62,25 +41,19 @@
     libnotify
     file
     jq
-    satty
     unstable.proton-vpn
     unstable.proton-vpn-cli
     fastfetch
     sublime3
     corrupter
-    feh
     cmatrix
     cbonsai
     asciiquarium-transparent
-    xdg-desktop-portal
-    xdg-desktop-portal-wlr
     obsidian
-    syncthing
     auto-cpufreq
     tela-icon-theme
     gtk3
     gtk4
-    gnome-keyring
     gimp
     unstable.intellij-idea
     awscli2
@@ -105,11 +78,8 @@
     uwufetch
     graphite-cursors
     nwg-look
-    nwg-displays
     lxappearance
-    dconf
     fishPlugins.foreign-env
-    wl-mirror
     fortune
     cowsay
     dotacat
@@ -128,7 +98,6 @@
     chromium
     chromedriver
     geogebra6
-    hyprpicker
     vlc
     busybox
     nix-ld
@@ -136,7 +105,6 @@
     direnv
     any-nix-shell
     wev
-    galculator
     sshpass
     jdk25
     nss.tools
@@ -146,11 +114,9 @@
     cron
     apacheHttpd
     openssl
-    baobab
     losslesscut-bin
     wireguard-tools
     wireguard-ui
-    platformio-core
     openocd
     gamemode
     polkit_gnome
@@ -167,7 +133,6 @@
     appimage-run
     appimageupdate
     playerctl
-    wayfreeze
     gdb
     remmina
     poppler-utils
@@ -179,13 +144,7 @@
     unixodbcDrivers.msodbcsql18
     ripgrep
     unstable.ventoy
-
-    # Audio
-    pavucontrol
-    pwvucontrol
     pamixer
-    pipewire
-    wireplumber
   ];
 
   environment.unixODBCDrivers = with pkgs.unixodbcDrivers; [
@@ -194,7 +153,6 @@
 
   programs = {
     fish.enable = true;
-    waybar.enable = true;
     dconf.enable = true;
     gnupg.agent = {
       enable = true;
