@@ -32,7 +32,6 @@
     unstable.signal-desktop
     # electron-bin
     unstable.vesktop
-    thunderbird
     power-profiles-daemon
     brightnessctl
     alejandra
