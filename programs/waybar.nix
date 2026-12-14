@@ -118,10 +118,10 @@ in {
         };
 
         "idle_inhibitor" = {
-          format = " {icon}";
+          format = "{icon}";
           format-icons = {
-            activated = " ";
-            deactivated = "󰒲 ";
+            activated = "";
+            deactivated = "󰒲";
           };
         };
 
@@ -477,10 +477,11 @@ in {
         border-radius: 20px;
       }
 
-      #session .module {
-        min-width: 24px;
+      #session .module, #idle_inhibitor {
         font-family: "Hack Nerd Font Propo";
       }
+      #session .module { min-width: 24px; }
+      #idle_inhibitor { min-width: 39px; }
 
       #custom-options, #user, #idle_inhibitor {
         padding: 0 10px;
