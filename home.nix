@@ -30,10 +30,6 @@
   # The home.packages option allows you to install Nix packages into your
   # environment.
   home.packages = with pkgs; [
-    (graphite-gtk-theme.override {
-      tweaks = ["darker" "normal"];
-      themeVariants = ["pink"];
-    })
     tela-icon-theme
     bibata-cursors
     dracula-qt5-theme
@@ -68,7 +64,14 @@
     enable = true;
     theme = {
       name = "Graphite-pink-Dark";
-      package = pkgs.graphite-gtk-theme;
+      package = pkgs.graphite-gtk-theme.override {
+        tweaks = ["darker" "normal"];
+        themeVariants = ["pink"];
+      };
+    };
+    gtk4 = {
+      theme = null;
+      colorScheme = "dark";
     };
     iconTheme = {
       name = "Tela-black";
@@ -81,6 +84,7 @@
   };
 
   home.pointerCursor = {
+    enable = true;
     gtk.enable = true;
     package = pkgs.bibata-cursors; # Specify the cursor theme package
     name = "Bibata-Modern-Ice"; # Specify the cursor theme name

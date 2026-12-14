@@ -25,7 +25,7 @@
     qt5.qtbase
     wl-clipboard
     zoxide
-    alacritty
+    kitty
     bash
     waybar
     autotiling

@@ -1,29 +1,6 @@
 {
   description = "Mia's (WIP) NixOS Flake :3";
 
-  # - - - - - - - - - - - - - - - - - - - - - - - - Caches - - - - - - - - - - - - - - - - - - - - - - - #
-
-  # Shamelessly stolen from https://github.com/Lord-Valen/configuration.nix/blob/master/flake.nix
-  nixConfig = {
-    extra-substituters = [
-      # nix-community
-      "https://nix-community.cachix.org"
-      # aagl
-      "https://ezkea.cachix.org"
-      # colmena
-      "https://colmena.cachix.org"
-      # # cosmic
-      # "https://cosmic.cachix.org"
-    ];
-
-    extra-trusted-public-keys = [
-      "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
-      # "ezkea.cachix.org-1:ioBmUbJTZIKsHmWWXPe1FSFbeVe+afhfgqgTSNd34eI="
-      # "colmena.cachix.org-1:7BzpDnjjH8ki2CT3f6GdOk7QAzPOl+1t3LvTLXqYcSg="
-      # "cosmic.cachix.org-1:Dya9IyXD4xdBehWjrkPv6rtxpmMdRel02smYzA85dPE="
-    ];
-  };
-
   # - - - - - - - - - - - - - - - - - - - - - - - - Inputs - - - - - - - - - - - - - - - - - - - - - - - - #
 
   inputs = {
@@ -34,7 +11,7 @@
     hardware.url = "github:NixOS/nixos-hardware"; # NixOS Hardware
     home-manager = {
       # Home-Manager
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

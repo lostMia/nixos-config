@@ -31,19 +31,13 @@
         set $mantle    #181825
         set $crust     #11111b
 
-      ### Flameshot fix
-        # exec_always systemctl --user import-environment DISPLAY WAYLAND_DISPLAY SWAYSOCK
-        # exec_always hash dbus-update-activation-environment 2>/dev/null && \
-        #     dbus-update-activation-environment --systemd DISPLAY WAYLAND_DISPLAY SWAYSOCK
-        exec_always dbus-update-activation-environment --systemd DISPLAY WAYLAND_DISPLAY XDG_CURRENT_DESKTOP
+      # The desktop portal requires graphical-session.target while Sway is running.
+      exec "dbus-update-activation-environment --systemd DISPLAY WAYLAND_DISPLAY SWAYSOCK XDG_CURRENT_DESKTOP=sway && \
+            systemctl --user start nixos-fake-graphical-session.target && \
+            swaymsg -mt subscribe '[]' ; systemctl --user stop nixos-fake-graphical-session.target"
 
       for_window [app_id="flameshot"] border pixel 0, floating enable, fullscreen disable, move absolute position 0 0
       for_window [app_id="com.gabm.satty"] floating enable
-
-      ### Teams fix
-      exec systemctl --user import-environment DISPLAY WAYLAND_DISPLAY SWAYSOCK XDG_CURRENT_DESKTOP
-      exec hash dbus-update-activation-environment 2>/dev/null && \
-          dbus-update-activation-environment --systemd DISPLAY WAYLAND_DISPLAY SWAYSOCK XDG_CURRENT_DESKTOP XDG_CURRENT_DESKTOP=sway
 
       ### Variables
         set $mod Mod4
@@ -120,7 +114,6 @@
         exec shikane                                                              # Manages displays and known display setups
         exec firefox
         exec swayosd-server                                                       # OSD server for audio and screen brightness popups
-        exec waybar                                                               # Status bar for sway
         exec "rfkill block bluetooth"                                             # Disable bluetooth by default
         exec sway-audio-idle-inhibit & disown                                     # Prevents sleep when audio is playing
 
