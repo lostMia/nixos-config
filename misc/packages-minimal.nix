@@ -41,7 +41,6 @@
     nautilus
     killall
     btop
-    dunst
     libnotify
     file
     jq

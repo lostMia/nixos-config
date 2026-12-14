@@ -36,7 +36,6 @@
     onlyoffice-desktopeditors
     rustup
     btop
-    dunst
     libnotify
     file
     jq
@@ -94,6 +93,7 @@
     vlc
     busybox
     nix-ld
+    nix-weather
     blender
     direnv
     any-nix-shell
