@@ -110,7 +110,7 @@ in {
           '';
           exec-on-event = false;
           return-type = "json";
-          format = "<span letter_spacing='12288'>{icon}</span><span size='65%' rise='5800' weight='bold'>{text}</span>";
+          format = "<span letter_spacing='4096'>{icon}</span><span size='65%' rise='5800' weight='bold'>{text}</span>";
           format-icons = {
             none = "󰂜";
             notification = "󰂚";
@@ -499,19 +499,25 @@ in {
         border-radius: 20px;
       }
 
-      #session .module, #idle_inhibitor {
+      #session .module, #idle_inhibitor, #custom-notification {
         font-family: "Hack Nerd Font Propo";
       }
-      #session .module, #custom-notification { min-width: 24px; }
-      #custom-notification { font-family: "Hack Nerd Font"; }
+      #session .module { min-width: 24px; }
       #idle_inhibitor { min-width: 39px; }
 
-      #custom-options, #user, #idle_inhibitor, #custom-notification {
+      #custom-options, #user, #idle_inhibitor {
         padding: 0 10px;
       }
 
+      /* The slashed bell is 2px wider. The raised count has 1px of trailing space. */
+      #custom-notification {
+        min-width: 18px;
+        padding: 0 10px 0 11px;
+      }
       #custom-notification.dnd-none, #custom-notification.dnd-notification,
       #custom-notification.dnd-inhibited-none, #custom-notification.dnd-inhibited-notification {
+        min-width: 20px;
+        padding: 0 9px 0 10px;
         color: ${red};
         border-color: ${red};
       }
