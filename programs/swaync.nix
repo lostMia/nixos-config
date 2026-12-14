@@ -1,4 +1,7 @@
-{primaryColor, ...}: {
+{primaryColor, ...}: let
+  topOffset = 31;
+  rowPadding = 5;
+in {
   xdg.configFile."swaync/icons".source = ../resources/notifications;
 
   services.swaync = {
@@ -11,13 +14,12 @@
       timeout = 5;
       timeout-low = 5;
       notification-2fa-action = false;
+      notification-grouping = false;
 
-      control-center-positionX = "right";
       fit-to-screen = false;
       control-center-width = 550;
       control-center-height = 620;
-      control-center-margin-top = 10;
-      control-center-margin-right = 10;
+      control-center-margin-top = topOffset;
       control-center-margin-bottom = 10;
     };
 
@@ -28,7 +30,7 @@
         --text-color: #fafafa;
         --noti-bg: 34, 34, 34;
         --noti-bg-alpha: 1;
-        --noti-bg-hover: #313034;
+        --noti-bg-hover: #484848;
         --noti-bg-focus: transparent;
         --noti-border-color: var(--accent);
         --noti-close-bg-hover: var(--accent);
@@ -68,8 +70,8 @@
       .widget-dnd switch slider { background: #fafafa; border-radius: 100%; }
 
       .widget-notifications { margin: 0; padding: 0; }
-      .notification-row .notification-background { padding: 5px 10px; }
-      .floating-notifications > scrolledwindow { margin-top: 20px; }
+      .notification-row .notification-background { padding: ${toString rowPadding}px 10px; }
+      .floating-notifications > scrolledwindow { margin-top: ${toString (topOffset - rowPadding)}px; }
       .notification-row .notification-background .notification.low { border-color: #aaff80; }
       .notification-row .notification-background .notification.critical { border-color: #ff8095; }
       .notification-row .notification-background .notification .notification-default-action {
@@ -83,9 +85,17 @@
         color: #b4befe;
         font-size: 14px;
         font-weight: normal;
-        margin-right: 4px;
       }
-      .notification-row:focus .notification-background .notification { background: #332a43; }
+      .notification-group:focus .notification-background .notification {
+        background: #303030;
+        box-shadow: inset 4px 0 #b0b0b0;
+      }
+      .notification-group .notification-row:hover .notification-background .notification {
+        background: var(--noti-bg-hover);
+      }
+      .notification-group .notification-row .notification-background .notification .notification-default-action:hover {
+        background: transparent;
+      }
     '';
   };
 }
