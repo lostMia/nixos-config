@@ -145,9 +145,14 @@
         bindsym $mod+w exec $HOME/.config/nixos/scripts/what_nix.sh
         bindsym $mod+p exec "message=$(hyprpicker -a) && notify-send -u low $message"
 
+      # Notifications
+        bindsym --no-repeat $mod+adiaeresis exec swaync-client --toggle-panel
+        bindsym --no-repeat $mod+Shift+adiaeresis exec swaync-client --toggle-dnd
+        bindsym --no-repeat $mod+udiaeresis exec swaync-client --close-latest
+        bindsym --no-repeat $mod+Shift+udiaeresis exec swaync-client --close-all
+
       # Function Keys
         bindsym $mod+Shift+m exec sleep 0.1 && swaymsg output eDP-1 dpms toggle
-        bindsym $mod+adiaeresis exec sleep 0.1 && swaymsg output eDP-1 dpms toggle
         bindsym $mod+j exec swaymsg output eDP-1 transform 180 clockwise
         bindsym $mod+Shift+l exec swayosd-client --brightness -3
         bindsym $mod+Shift+h exec swayosd-client --brightness +3

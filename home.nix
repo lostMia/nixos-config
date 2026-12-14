@@ -12,6 +12,7 @@
     ./programs/waybar.nix
     ./programs/shikane.nix
     ./programs/sway.nix
+    ./programs/swaync.nix
     ./programs/swaylock.nix
     ./programs/rofi.nix
     ./programs/keepassxc.nix

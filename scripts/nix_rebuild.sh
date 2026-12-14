@@ -22,7 +22,7 @@ echo "NixOS Rebuilding..."
 # cat nixos-switch.log | grep --color error && false)
 
 sudo nixos-rebuild switch --flake $HOME/.config/nixos/#ming --impure
-notify-send "Build done!" -u low --icon=$HOME/.config/dunst/images/nixos.png
+notify-send -u low -a NixOS -i "$HOME/.config/swaync/icons/nixos.png" "NixOS" '<span foreground="#aaffff"><b>Build done!</b></span>'
 
 
 echo -e "\n\e[1m - - - - - - - - Commit - - - - - - - -\e[0m\n"
