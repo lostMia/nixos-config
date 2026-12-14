@@ -2,15 +2,15 @@
   networking.hostName = lib.mkDefault "nixos";
 
   services.avahi = {
+    settings.publish = {
+      disable-publishing = false;
+      disable-user-service-publishing = false;
+      publish-addresses = true;
+      publish-domain = true;
+      publish-workstation = true;
+    };
     enable = true;
     nssmdns4 = true;
-    publish = {
-      enable = false;
-      addresses = true;
-      domain = true;
-      userServices = true;
-      workstation = true;
-    };
   };
 
   # https://wiki.nixos.org/wiki/Netbird#Basic_Client_Setup

@@ -20,9 +20,9 @@
     wget
     fish
     firefox-bin
-    libsForQt5.qt5.qttools
-    libsForQt5.qt5.qtsvg
-    libsForQt5.qt5.qtbase
+    qt5.qttools
+    qt5.qtsvg
+    qt5.qtbase
     wl-clipboard
     zoxide
     alacritty
@@ -55,7 +55,7 @@
     thunar
     nautilus
     killall
-    libreoffice-fresh
+    libreoffice
     onlyoffice-desktopeditors
     rustup
     btop
@@ -79,12 +79,11 @@
     syncthing
     auto-cpufreq
     tela-icon-theme
-    gtk2
     gtk3
     gtk4
     gnome-keyring
     gimp
-    unstable.jetbrains.idea
+    unstable.intellij-idea
     awscli2
     very-unstable.codex
 
@@ -108,7 +107,7 @@
     graphite-cursors
     nwg-look
     nwg-displays
-    lxappearance-gtk2
+    lxappearance
     dconf
     fishPlugins.foreign-env
     wl-mirror
@@ -133,7 +132,6 @@
     hyprpicker
     vlc
     busybox
-    jmtpfs
     nix-ld
     blender
     direnv
@@ -209,10 +207,7 @@
     };
     steam.enable = true;
     wireshark.enable = true;
-    codexDesktopLinux = {
-      enable = true;
-      cliPackage = very-unstable.codex;
-    };
+    codexDesktopLinux.enable = true;
   };
 
   services = {

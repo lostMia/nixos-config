@@ -21,8 +21,8 @@
 
   qt = {
     enable = true;
-    platformTheme = "gtk2";
-    style = "gtk2";
+    # platformTheme = "gnome";
+    # style = "gnome";
   };
 
   xdg.portal = {
