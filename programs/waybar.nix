@@ -294,7 +294,7 @@
     style = ''
       * {
       	font-size: 22px;
-      	font-family: "HackNerdFont-Regular", monospace;
+        font-family: "DejaVu Sans Mono", "Hack Nerd Font", monospace;
       }
 
       window#waybar {
