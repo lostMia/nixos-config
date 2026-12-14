@@ -1,6 +1,8 @@
-{...}: {
-  # programs.rofi.enable = true;
-
+{
+  config,
+  primaryColor,
+  ...
+}: {
   home.file.".config/rofi/config.rasi".text = ''
     * {
       selected-normal-foreground:  #282a36;
@@ -23,7 +25,7 @@
       normal-background:           rgba ( 45, 48, 59, 1 % );
       lightfg:                     rgba ( 88, 104, 117, 100 % );
       selected-normal-background:  #f8f8f2;
-      border-color:                #ff3060;
+      border-color:                ${primaryColor};
       spacing:                     10;
       separatorcolor:              rgba ( 45, 48, 59, 1 % );
       urgent-background:           rgba ( 45, 48, 59, 15 % );
@@ -38,7 +40,7 @@
     configuration {
         font:				"HackNerdFont Regular 14";
         show-icons:				true;
-        icon-theme:				"Tela circle purple dark";
+        icon-theme:				"${config.gtk.iconTheme.name}";
         drun-display-format:		"{name}";
         scroll-method:			0;
         disable-history:			false;

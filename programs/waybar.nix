@@ -1,4 +1,4 @@
-{...}: {
+{primaryColor, ...}: {
   programs.waybar = {
     enable = true;
     systemd.enable = true;
@@ -139,7 +139,7 @@
               days = "<span color='#ecc6d9'>{}</span>";
               weeks = "<span color='#99ffdd'>{:%V}</span>";
               weekdays = "<span color='#ffcc66'>{}</span>";
-              today = "<span color='#ff3355'><b><u>{}</u></b></span>";
+              today = "<span color='${primaryColor}'><b><u>{}</u></b></span>";
             };
           };
           actions = {

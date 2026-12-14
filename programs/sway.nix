@@ -1,10 +1,11 @@
-{...}: {
+{primaryColor, ...}: {
   home.file = {
     ".config/sway/config".text = ''
 
       # Mia's sway config
 
       ### Colors
+        set $primary   ${primaryColor}
         set $rosewater #f5e0dc
         set $flamingo  #f2cdcd
         set $pink      #f5c2e7
@@ -92,8 +93,8 @@
         }
 
       ### Border colors and looks
-        client.focused           #ff4060   #222222 #ff4060 #ff4060  #ff4060
-        client.focused_inactive  #222222   #222222 #ff4060 #222222 #222222
+        client.focused           $primary   #222222 $primary $primary  $primary
+        client.focused_inactive  #222222   #222222 $primary #222222 #222222
         client.unfocused         #222222 #222222 #dddddd #222222 #222222
         client.urgent            $peach    $base $peach $overlay0  $peach
         client.placeholder       $overlay0 $base $text  $overlay0  $overlay0

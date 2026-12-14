@@ -30,7 +30,6 @@
     git-credential-manager
     gcc
     unstable.teams-for-linux
-    glib
     fw-ectool
     killall
     libreoffice
@@ -51,9 +50,6 @@
     asciiquarium-transparent
     obsidian
     auto-cpufreq
-    tela-icon-theme
-    gtk3
-    gtk4
     gimp
     unstable.intellij-idea
     awscli2
@@ -76,9 +72,6 @@
     greetd
     tuigreet
     uwufetch
-    graphite-cursors
-    nwg-look
-    lxappearance
     fishPlugins.foreign-env
     fortune
     cowsay
@@ -125,8 +118,6 @@
     pinentry-all
     tor-browser
     qbittorrent
-    comic-mono
-    comic-relief
     obs-studio
     kdePackages.kdenlive
     unstable.jrnl

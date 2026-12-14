@@ -4,6 +4,7 @@
   ...
 }: {
   imports = [
+    ./programs/appearance.nix
     ./programs/git.nix
     ./programs/alacritty.nix
     ./programs/fish.nix
@@ -28,13 +29,7 @@
   # release notes.
   home.stateVersion = "24.05"; # Please read the comment before changing.
 
-  # The home.packages option allows you to install Nix packages into your
-  # environment.
   home.packages = with pkgs; [
-    tela-icon-theme
-    bibata-cursors
-    dracula-qt5-theme
-    dracula-theme
     mariadb
 
     # Desktop applications and tools
@@ -63,64 +58,9 @@
     hyprpicker
   ];
 
-  # Home Manager is pretty good at managing dotfiles. The primary way to manage
-  # plain files is through 'home.file'.
-  home.file = {
-    # # Building this configuration will create a copy of 'dotfiles/screenrc' in
-    # # the Nix store. Activating the configuration will then make '~/.screenrc' a
-    # # symlink to the Nix store copy.
-    # ".screenrc".source = dotfiles/screenrc;
-
-    # # You can also set the file content immediately.
-    # ".gradle/gradle.properties".text = ''
-    #   org.gradle.console=verbose
-    #   org.gradle.daemon.idletimeout=3600000
-    # '';
-  };
-
-  # qt.enable = true;
-  # qt.style.name = "Dracula";
-  #
-  gtk = {
-    enable = true;
-    theme = {
-      name = "Graphite-pink-Dark";
-      package = pkgs.graphite-gtk-theme.override {
-        tweaks = ["darker" "normal"];
-        themeVariants = ["pink"];
-      };
-    };
-    gtk4 = {
-      theme = null;
-      colorScheme = "dark";
-    };
-    iconTheme = {
-      name = "Tela-black";
-      package = pkgs.tela-icon-theme;
-    };
-    cursorTheme = {
-      name = "Graphite dark Cursors";
-      package = pkgs.graphite-cursors;
-    };
-  };
-
-  home.pointerCursor = {
-    enable = true;
-    gtk.enable = true;
-    package = pkgs.bibata-cursors; # Specify the cursor theme package
-    name = "Bibata-Modern-Ice"; # Specify the cursor theme name
-    size = 64;
-  };
-
   services.gnome-keyring = {
     enable = true;
     components = ["secrets" "ssh" "pkcs11"];
-  };
-
-  dconf.settings = {
-    "org/gnome/desktop/interface" = {
-      color-scheme = "prefer-dark";
-    };
   };
 
   home.file.".mozilla/firefox/mia/chrome/".source = let
