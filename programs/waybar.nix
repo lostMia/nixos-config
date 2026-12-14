@@ -1,4 +1,73 @@
-{primaryColor, ...}: {
+{
+  lib,
+  primaryColor,
+  ...
+}: let
+  criticalUsage = 90;
+  statusColors = {
+    pulseaudio = "#f5c2e7";
+    custom-gpu = "#eba0ac";
+    memory = "#e78284";
+    cpu = "#fab387";
+    temperature = "#f9e2af";
+    battery = "#a6e3a1";
+    custom-power-usage = "#89dceb";
+    disk = "#b4befe";
+  };
+  drawerColors = {
+    custom-options = "@accent";
+    user = "#b4befe";
+    idle_inhibitor = "#89dceb";
+    custom-quit = "#a6e3a1";
+    custom-lock = "#f9e2af";
+    custom-reboot = "#fab387";
+    custom-power = "#e78284";
+  };
+  # Custom modules receive hover on the box around their label.
+  hover = name:
+    if lib.hasPrefix "custom-" name
+    then "box:hover > #${name}"
+    else "#${name}:hover";
+  buttonStyle = name: color: let
+    status = builtins.hasAttr name statusColors;
+    idleStyle =
+      if status
+      then "text-shadow: 0 0 ${color}"
+      else "color: ${color}";
+  in ''
+    #${name} { ${idleStyle}; }
+    ${hover name}${lib.optionalString status ", #${name}.critical"} {
+      background-color: ${color};
+      border-color: ${color};
+      color: #101014;
+      ${lib.optionalString status "text-shadow: 0 0 #101014;"}
+    }
+  '';
+  workspaceColors = [
+    "#b4befe"
+    "#89dceb"
+    "#a6e3a1"
+    "#f9e2af"
+    "#fab387"
+    "#e78284"
+    "#eba0ac"
+    "#f5c2e7"
+    "#cba6f7"
+    "#ffffff"
+  ];
+  workspaceStyle = number: color: ''
+    #workspaces button.workspace-index-${toString number}.focused,
+    #workspaces button.workspace-index-${toString number}:hover {
+      background: ${color};
+    }
+  '';
+  # A fixed Pango foreground ignores :hover. Paint the nearly transparent
+  # glyph with a zero-offset CSS shadow so the value can stay white at rest.
+  icon = module: glyph: let
+    wide = builtins.elem module ["pulseaudio" "custom-power-usage" "cpu" "memory"];
+    spacing = lib.optionalString wide " letter_spacing='10240'";
+  in "<span alpha='1'${spacing}>${glyph}</span>";
+in {
   programs.waybar = {
     enable = true;
     systemd.enable = true;
@@ -11,8 +80,7 @@
         modules-left = [
           "group/options"
           "sway/workspaces"
-          "sway/window#protocol"
-          "sway/window#name"
+          "group/title"
         ];
         modules-center = [
           "clock"
@@ -20,20 +88,24 @@
         modules-right = [
           "tray"
           "pulseaudio"
-          "custom/gpu"
-          "memory"
-          "cpu"
-          "temperature"
-          "battery"
-          "power-profiles-daemon"
-          "custom/power-usage"
+          "group/hardware"
+          "group/power"
           "disk"
         ];
 
-        "custom/separator" = {
-          format = " ";
-          tooltip = false;
+        "group/title" = {
+          orientation = "horizontal";
+          modules = ["sway/window#wayland" "sway/window#xwayland" "sway/window#name"];
         };
+        "group/hardware" = {
+          orientation = "horizontal";
+          modules = ["custom/gpu" "memory" "cpu" "temperature"];
+        };
+        "group/power" = {
+          orientation = "horizontal";
+          modules = ["battery" "custom/power-usage"];
+        };
+
         "custom/options" = {
           format = "   ";
           tooltip = false;
@@ -48,22 +120,22 @@
         };
 
         "custom/quit" = {
-          format = " 󰗼 ";
+          format = "󰗼";
           tooltip = false;
           on-click = "swaymsg exit";
         };
         "custom/lock" = {
-          format = " 󰍁 ";
+          format = "󰍁";
           tooltip = false;
           on-click = "swaylock";
         };
         "custom/reboot" = {
-          format = "  ";
+          format = "";
           tooltip = false;
           on-click = "/run/current-system/sw/bin/reboot";
         };
         "custom/power" = {
-          format = "  ";
+          format = "";
           tooltip = false;
           on-click = "/run/current-system/sw/bin/shutdown now";
         };
@@ -73,13 +145,20 @@
           format = "{name}";
         };
 
-        "sway/window#protocol" = {
+        # Separate labels let CSS change both protocol colours on title hover.
+        "sway/window#wayland" = {
           format = "{shell}";
-          max-length = 50;
           rewrite = {
-            xwayland = "<span color='#ffcccc'>   </span>";
-            xdg_shell = "<span color='#ccffcc'>   </span>";
+            xdg_shell = "   ";
+            xwayland = "";
             "" = "   ᨐ ";
+          };
+        };
+        "sway/window#xwayland" = {
+          format = "{shell}";
+          rewrite = {
+            xdg_shell = "";
+            xwayland = "   ";
           };
         };
         "sway/window#name" = {
@@ -125,7 +204,7 @@
         };
 
         "clock" = {
-          format = "   {:%H:%M}";
+          format = " {:%H:%M}";
           format-alt = "{:%A, %B %d, %Y} ";
           tooltip-format = "<tt><small>{calendar}</small></tt>";
           locale = "C";
@@ -159,13 +238,18 @@
 
         "tray" = {
           icon-size = 18;
-          spacing = 5;
+          spacing = 1;
         };
 
         "pulseaudio" = {
-          format = "{icon} {volume:2}%";
-          format-bluetooth = " {volume}%";
-          format-muted = "󰝟";
+          # Waybar matches PulseAudio states by ascending, inclusive upper bounds.
+          states = {
+            normal = 120;
+            critical = 255;
+          };
+          format = "${icon "pulseaudio" "{icon}"} {volume}%";
+          format-bluetooth = "${icon "pulseaudio" ""} {volume}%";
+          format-muted = "${icon "pulseaudio" "󰝟"}";
           format-icons = {
             headphones = "";
             default = [
@@ -180,26 +264,36 @@
 
         "custom/gpu" = {
           interval = 1;
-          exec = "cat /sys/class/hwmon/hwmon*/device/gpu_busy_percent";
-          format = "󰢮  {}%";
+          # Custom modules read the value, tooltip and CSS class on separate lines.
+          exec = ''
+            awk '{
+              print $1
+              print $1 "%"
+              print ($1 >= ${toString criticalUsage} ? "critical" : "normal")
+              exit
+            }' /sys/class/hwmon/hwmon*/device/gpu_busy_percent
+          '';
+          format = "${icon "custom-gpu" "󰢮"}  {}%";
           tooltip = true;
         };
 
         "memory" = {
+          states.critical = 80;
           interval = 1;
-          format = " {}%";
+          format = "${icon "memory" ""} {}%";
         };
 
         "cpu" = {
+          states.critical = criticalUsage;
           interval = 1;
-          format = " {usage:2}%";
+          format = "${icon "cpu" ""} {usage:2}%";
         };
 
         "temperature" = {
           interval = 1;
           thermal-zone = 3;
-          critical-threshold = 100;
-          format = "{icon} {temperatureC}°C";
+          critical-threshold = 80;
+          format = "${icon "temperature" "{icon}"} {temperatureC}°C";
           format-icons = [
             ""
             ""
@@ -223,9 +317,9 @@
             warning = 30;
             critical = 15;
           };
-          format = "{icon} {capacity}%";
-          format-plugged = "󰂄 {capacity}%";
-          format-charging = "󰂄 {capacity}%";
+          format = "${icon "battery" "{icon}"} {capacity}%";
+          format-plugged = "${icon "battery" "󰂄"} {capacity}%";
+          format-charging = "${icon "battery" "󰂄"} {capacity}%";
           format-icons = [
             "󰂎"
             "󰁺"
@@ -252,28 +346,32 @@
             "custom/options"
             "user"
             "idle_inhibitor"
-            "custom/quit"
-            "custom/lock"
-            "custom/reboot"
-            "custom/power"
+            "group/session"
           ];
+        };
+        "group/session" = {
+          orientation = "horizontal";
+          modules = ["custom/quit" "custom/lock" "custom/reboot" "custom/power"];
         };
 
         "disk" = {
+          states.critical = criticalUsage;
           interval = 60;
-          format = "󰋊 {percentage_used:2}%";
+          format = "${icon "disk" "󰋊"} {percentage_used:2}%";
         };
 
-        "custom/power-usage" = {
-          exec = "/run/current-system/sw/bin/bash /home/mia/.config/nixos/scripts/get_power_usage.sh";
-          format = "{}W";
+        "custom/power-usage" = let
+          script = "/home/mia/.config/nixos/scripts/get_power_usage.sh";
+          signal = 8;
+        in {
+          inherit signal;
+          exec = script;
+          # Refresh the calling Waybar after the profile switch has finished.
+          exec-on-event = false;
+          on-click = "${script} cycle && kill -s RTMIN+${toString signal} $PPID";
           interval = 1;
-        };
-
-        "power-profiles-daemon" = {
-          format = "{icon}";
-          tooltip-format = "Power profile: {profile}";
-          tooltip = true;
+          return-type = "json";
+          format = "${icon "custom-power-usage" "{icon}"} {text}";
           format-icons = {
             default = "";
             performance = "";
@@ -292,346 +390,106 @@
     };
 
     style = ''
+      @define-color surface #1e1e21;
+      @define-color outline #45424e;
+      @define-color accent ${primaryColor};
+
       * {
-      	font-size: 22px;
+        font-size: 22px;
         font-family: "DejaVu Sans Mono", "Hack Nerd Font", monospace;
       }
 
       window#waybar {
-      	background: rgba(0,0,0,0);
-      	color: #ffffff;
+        background: transparent;
+        color: #edebf2;
       }
 
-      #workspaces,
-      #custom-options,
-      #custom-quit,
-      #custom-lock,
-      #custom-reboot,
-      #custom-power,
-      #idle_inhibitor,
-      #user,
-      #custom-timer,
-      #clock,
-      #language,
-      #tray,
-      #custom-outside-temperature,
-      #pulseaudio,
-      #custom-gpu,
-      #memory,
-      #cpu,
-      #temperature,
-      #battery,
-      #power-profiles-daemon,
-      #custom-power-usage,
-      #disk {
-      	background: #1c1c1c;
-      	padding: 0px 15px;
-      	margin: 0 4px;
-      	border-radius: 20px;
-      	transition: background-color 0.2s ease;
-      	transition: color 0.2s ease;
+      #workspaces, #title, #clock, #tray, #pulseaudio, #hardware, #power, #disk,
+      #custom-options, #user, #idle_inhibitor, #session {
+        background: @surface;
+        border: 2px solid @outline;
+        border-radius: 20px;
+        margin: 0 4px;
+        padding: 0 15px;
       }
 
-      #custom-options {
-      	border-radius: 20px;
-      	padding-right: 5px;
-      	color: #b4befe;
+      #workspaces, #title, #hardware, #power, #session {
+        padding: 0;
       }
 
-      #user:hover,
-      #idle_inhibitor:hover,
-      #custom-quit:hover,
-      #custom-lock:hover,
-      #custom-reboot:hover,
-      #custom-power:hover,
-      #custom-options:hover,
-      #user:hover,
-      #custom-timer:hover,
-      #clock:hover,
-      #pulseaudio:hover,
-      #custom-gpu:hover,
-      #memory:hover,
-      #cpu:hover,
-      #temperature:hover,
-      #battery:hover,
-      #power-profiles-daemon:hover,
-      #custom-power-usage:hover,
-      #disk:hover,
-      #custom-outside-temperature:hover {
-      	color: #000000;
+      /* Keep the top two pixels inside each module's pointer area. */
+      #hardware, #power, #tray, #session {
+        border: none;
+        box-shadow: inset 0 0 0 2px @outline;
       }
 
-      #idle_inhibitor,
-      #custom-quit,
-      #custom-lock,
-      #custom-reboot,
-      #custom-power {
-      	background: #1c1c1c;
-      	margin-left: 3px;
-      	margin-right: 3px;
-      }
-
-      #custom-options {
-      	color: #cba6f7;
-      	border: 1.5px solid #cba6f7;
-      	padding-left: 10px;
-      }
-
-      #user {
-      	color: #b4befe;
-      	border: 1.5px solid #b4befe;
-      	padding-right: 20px;
-      }
-
-      #idle_inhibitor
-      {
-      	color: #89dceb;
-      	border: 1.5px solid #89dceb;
-      	padding-right: 20px;
-      }
-
-      #custom-quit {
-      	color: #a6e3a1;
-      	border: 1.5px solid #a6e3a1;
-      	padding-right: 20px;
-      }
-      #custom-lock {
-      	color: #f9e2af;
-      	border: 1.5px solid #f9e2af;
-      	padding-right: 20px;
-      }
-      #custom-reboot {
-      	color: #fab387;
-      	border: 1.5px solid #fab387;
-      	padding-right: 20px;
-      }
-      #custom-power {
-      	color: #e78284;
-      	border: 1.5px solid #e78284;
-      	padding-right: 20px;
-      }
-
-      #custom-options:hover {
-      	background: #cba6f7;
-      }
-      #user:hover {
-      	background: #b4befe;
-      }
-      #idle_inhibitor:hover {
-      	background: #89dceb;
-      }
-      #custom-quit:hover {
-      	background: #a6e3a1;
-      }
-      #custom-lock:hover {
-      	background: #f9e2af;
-      }
-      #custom-reboot:hover {
-      	background: #fab387;
-      }
-      #custom-power:hover {
-      	background: #e78284;
-      }
-
-      #workspaces {
-      	border: 1.5px solid #777777;
-      	border-radius: 20px;
-      	margin-left: 4px;
-      	margin-right: 4px;
-      	padding: 0px;
+      .module, #tray widget > image, #title {
+        transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease, text-shadow 200ms ease;
       }
 
       #workspaces button {
-      	padding: 0px;
-      	margin: 0px;
-      	border: none;
-      	color: #dddddd;
-      	background: #1c1c1c;
-      	border-radius: 20px;
-        transition: padding 250ms cubic-bezier(.44,1.43,.56,1.37), padding 250ms cubic-bezier(.44,1.43,.56,1.37);
+        min-width: 36px;
+        border: none;
+        border-radius: 20px;
+        box-shadow: none;
+        background: transparent;
+        color: #dddddd;
+        margin: 0;
+        padding: 0;
+        transition: padding 250ms cubic-bezier(.44, 1.43, .56, 1.37);
       }
 
-      #workspaces button.focused {
-      	color: #000000;
-      	background: #ffffff;
-      	padding-left: 8px;
-      	padding-right: 8px;
+      #workspaces button.focused, #workspaces button:hover {
+        background: @accent;
+        color: #000000;
+        padding: 0 14px;
       }
 
-      #workspaces button:hover {
-      	color: #000000;
-      	padding-left: 8px;
-      	padding-right: 8px;
+      ${lib.concatStringsSep "\n" (lib.imap1 workspaceStyle workspaceColors)}
+
+      #tray widget > image {
+        border-radius: 20px;
+        padding: 0 2px;
+      }
+      #tray widget:hover > image { background-color: #cba6f7; }
+
+      #title:hover, #clock:hover { background: #edebf2; }
+      #title:hover #window, #clock:hover { color: #101014; }
+
+      #title { padding-left: 6px; }
+      #window.wayland { color: #ccffcc; }
+      .empty #window.wayland { color: inherit; }
+      #window.xwayland { color: #ffcccc; }
+      #window.name { padding-right: 6px; }
+      #clock { padding: 0 20px; }
+
+      #custom-gpu, #memory, #cpu, #temperature,
+      #battery, #custom-power-usage, #session .module {
+        padding: 2px 12px;
+        border-radius: 20px;
       }
 
-      #workspaces button.focused:nth-child(1),
-      #workspaces button:hover:nth-child(1) {
-      	background: #b4befe;
-      }
-      #workspaces button.focused:nth-child(2),
-      #workspaces button:hover:nth-child(2) {
-      	background: #89dceb;
-      }
-      #workspaces button.focused:nth-child(3),
-      #workspaces button:hover:nth-child(3) {
-      	background: #a6e3a1;
-      }
-      #workspaces button.focused:nth-child(4),
-      #workspaces button:hover:nth-child(4) {
-      	background: #f9e2af;
-      }
-      #workspaces button.focused:nth-child(5),
-      #workspaces button:hover:nth-child(5) {
-      	background: #fab387;
-      }
-      #workspaces button.focused:nth-child(6),
-      #workspaces button:hover:nth-child(6) {
-      	background: #e78284;
-      }
-      #workspaces button.focused:nth-child(7),
-      #workspaces button:hover:nth-child(7) {
-      	background: #eba0ac;
-      }
-      #workspaces button.focused:nth-child(8),
-      #workspaces button:hover:nth-child(8) {
-      	background: #f5c2e7;
-      }
-      #workspaces button.focused:nth-child(9),
-      #workspaces button:hover:nth-child(9) {
-      	background: #cba6f7;
-      }
-      #workspaces button.focused:nth-child(10),
-      #workspaces button:hover:nth-child(10) {
-      	background: #ffffff;
+      #session .module {
+        min-width: 24px;
+        font-family: "Hack Nerd Font Propo";
       }
 
-      #custom-timer {
-      	border: 1.5px solid #f9e2af;
+      #custom-options, #user, #idle_inhibitor {
+        padding: 0 10px;
       }
 
-      #window.protocol {
-      	background: #1c1c1c;
-      	margin-left: 4px;
-      	border: 1.5px solid #ffffff;
-      	border-right: none;
-      	border-radius: 20px 0px 0px 20px;
+      #custom-options {
+        border-color: @accent;
+        padding-right: 5px;
       }
 
-      #window.name {
-      	background: #1c1c1c;
-      	border: 1.5px solid #ffffff;
-      	border-left: none;
-      	border-radius: 0px 20px 20px 0px;
-      }
-
-      #clock {
-      	padding: 0px 20px 0px 20px;
-      	font-family: sourcecodepronormal;
-      	border: 1.5px solid #ffffff;
-      	color: #ffffff;
-      }
-
-      #language {
-      	padding: 0px 20px 0px 20px;
-      	border: 1.5px solid #ffffff;
-      	color: #ffffff;
-      }
+      ${lib.concatStringsSep "\n" (lib.mapAttrsToList buttonStyle (statusColors // drawerColors))}
 
       tooltip {
-      	background-color: rgba(0, 0, 0, 0.85);
-      	padding: 20px;
-      	margin: 20px;
-      	border-radius: 10px;
-      	border: none;
-      }
-
-      #clock:hover {
-      	background: #ffffff;
-      }
-
-      #custom-outside-temperature {
-      	border: 1.5px solid #cba6f7;
-      }
-
-      #custom-outside-temperature:hover {
-      	background: #cba6f7;
-      }
-
-      #tray {
-      	border: 1.5px solid #cba6f7;
-      }
-      #pulseaudio {
-      	border: 1.5px solid #f5c2e7;
-      }
-      #custom-gpu {
-      	border: 1.5px solid #eba0ac;
-      }
-      #memory {
-      	border: 1.5px solid #e78284;
-      }
-      #cpu {
-      	border: 1.5px solid #fab387;
-      }
-      #temperature {
-      	border: 1.5px solid #f9e2af;
-      }
-      #battery {
-      	border: 1.5px solid #a6e3a1;
-      }
-      #custom-power-usage,
-      #power-profiles-daemon {
-      	border: 1.5px solid #89dceb;
-
-      }
-      #disk {
-      	border: 1.5px solid #b4befe;
-      }
-
-      #power-profiles-daemon {
-      	margin-right: 0px;
-      	padding-right: 16px;
-      	border-radius: 20px 0px 0px 20px;
-      	border-right: none;
-      }
-
-      #custom-power-usage {
-      	margin-left: 0px;
-      	padding-left: 0px;
-      	border-radius: 0px 2px;
-      	border-radius: 0px 20px 20px 0px;
-      	border-left: none;
-      }
-
-      #custom-timer:hover {
-      	background: #f9e2af;
-      }
-      #tray:hover {
-      	background:  #cba6f7;
-      }
-      #pulseaudio:hover {
-      background: #f5c2e7;
-      }
-      #custom-gpu:hover {
-      background: #eba0ac;
-      }
-      #memory:hover {
-      background: #e78284;
-      }
-      #cpu:hover {
-      background: #fab387;
-      }
-      #temperature:hover {
-      background: #f9e2af;
-      }
-      #battery:hover {
-      background: #a6e3a1;
-      }
-      #custom-power-usage:hover,
-      #power-profiles-daemon:hover {
-      background: #89dceb;
-      }
-      #disk:hover {
-      background: #b4befe;
+        background: @surface;
+        color: #edebf2;
+        border: 1px solid @outline;
+        border-radius: 10px;
       }
     '';
   };
