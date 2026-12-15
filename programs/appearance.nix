@@ -5,13 +5,14 @@
   ...
 }: let
   primaryColor = "#9966FF";
+  backgroundColor = "#171717";
   graphite = pkgs.graphite-gtk-theme.override {
     themeVariants = ["purple"];
     colorVariants = ["dark"];
     tweaks = ["darker" "normal"];
   };
 in {
-  _module.args.primaryColor = primaryColor;
+  _module.args = {inherit primaryColor backgroundColor;};
 
   home.packages = with pkgs; [
     glib
@@ -53,6 +54,18 @@ in {
       });
     };
     gtk4.theme = config.gtk.theme;
+    gtk4.extraCss = ''
+      /* Override Graphite's .osd rule for SwayOSD. */
+      window#osd {
+        border-radius: 999px;
+        border: 2px solid ${primaryColor};
+        background: ${backgroundColor};
+      }
+
+      window#osd progressbar {
+        min-width: 132px;
+      }
+    '';
     iconTheme = {
       name = "Tela-purple-dark";
       package = pkgs.tela-icon-theme.overrideAttrs (_: {
@@ -63,6 +76,11 @@ in {
     };
   };
 
+  xdg.configFile."swayosd/config.toml".text = ''
+    [server]
+    show_percentage = true
+  '';
+
   xdg.configFile."systemd/user/polkit-mate.service.d/theme.conf".text = ''
     [Service]
     Environment=GTK_THEME=MatePolkit
@@ -72,7 +90,7 @@ in {
     @import url("file://${config.gtk.theme.package}/share/themes/${config.gtk.theme.name}/gtk-3.0/gtk.css");
     @define-color accent ${primaryColor};
 
-    dialog.background { background: #171717; color: #edebf2; }
+    dialog.background { background: ${backgroundColor}; color: #edebf2; }
     dialog > box { margin: 10px; }
     box.horizontal > box.vertical > label:nth-child(2), expander { color: #bdbbc4; }
     box.vertical > box.vertical > label, expander label link:link, expander label link:visited {

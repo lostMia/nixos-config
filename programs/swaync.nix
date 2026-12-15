@@ -1,4 +1,8 @@
-{primaryColor, ...}: let
+{
+  primaryColor,
+  backgroundColor,
+  ...
+}: let
   topOffset = 31;
   rowPadding = 5;
 in {
@@ -26,7 +30,7 @@ in {
     style = ''
       :root {
         --accent: ${primaryColor};
-        --cc-bg: #171717;
+        --cc-bg: ${backgroundColor};
         --text-color: #fafafa;
         --noti-bg: 34, 34, 34;
         --noti-bg-alpha: 1;
