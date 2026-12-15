@@ -32,8 +32,8 @@
         set $mantle    #181825
         set $crust     #11111b
 
-      # The desktop portal requires graphical-session.target while Sway is running.
-      exec "dbus-update-activation-environment --systemd DISPLAY WAYLAND_DISPLAY SWAYSOCK XDG_CURRENT_DESKTOP=sway && \
+      # Import the Sway session before starting the desktop portal and Polkit agent.
+      exec "dbus-update-activation-environment --systemd DISPLAY WAYLAND_DISPLAY SWAYSOCK XDG_SESSION_ID XDG_CURRENT_DESKTOP=sway && \
             systemctl --user start nixos-fake-graphical-session.target && \
             swaymsg -mt subscribe '[]' ; systemctl --user stop nixos-fake-graphical-session.target"
 
@@ -106,7 +106,6 @@
         exec $0.8E/.config/nixos/scripts/batteryscript.sh                         # Sends battery notifications when necessary
         exec $HOME/.config/nixos/scripts/check_for_directory_change.sh            # Checks for any changes in the syncthing directory
         exec nm-applet                                                            # Networkmanager applet
-        # exec soteria                                                              # Polkit agent
         exec blueman-applet                                                       # Bluetoothmanager applet
         exec blueman-tray                                                         # Bluetoothmanager tray icon
         exec signal-desktop                                                       # Signal (Even though sebi refuses to use it pwp)

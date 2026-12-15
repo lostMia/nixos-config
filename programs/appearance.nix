@@ -63,6 +63,29 @@ in {
     };
   };
 
+  xdg.configFile."systemd/user/polkit-mate.service.d/theme.conf".text = ''
+    [Service]
+    Environment=GTK_THEME=MatePolkit
+  '';
+
+  xdg.dataFile."themes/MatePolkit/gtk-3.0/gtk.css".text = ''
+    @import url("file://${config.gtk.theme.package}/share/themes/${config.gtk.theme.name}/gtk-3.0/gtk.css");
+    @define-color accent ${primaryColor};
+
+    dialog.background { background: #171717; color: #edebf2; }
+    dialog > box { margin: 10px; }
+    box.horizontal > box.vertical > label:nth-child(2), expander { color: #bdbbc4; }
+    box.vertical > box.vertical > label, expander label link:link, expander label link:visited {
+      color: mix(@accent, white, 0.45);
+    }
+    expander { margin: 6px; }
+
+    entry, button { background: #29292c; border-radius: 10px; }
+    buttonbox button.default { background: @accent; color: #101014; }
+    buttonbox button.default:hover { background: shade(@accent, 1.15); }
+    buttonbox button:first-child:hover { background: #e78284; color: #101014; }
+  '';
+
   dconf.settings."org/gnome/desktop/interface".accent-color = "purple";
 
   home.pointerCursor = {

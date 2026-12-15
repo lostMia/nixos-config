@@ -112,7 +112,7 @@
     wireguard-ui
     openocd
     gamemode
-    polkit_gnome
+    keepassxc
     tcpdump
     iperf
     pinentry-all
