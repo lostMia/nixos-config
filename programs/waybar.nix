@@ -3,7 +3,6 @@
   primaryColor,
   ...
 }: let
-  criticalUsage = 90;
   lavender = "#b4befe";
   mauve = "#cba6f7";
   cyan = "#89dceb";
@@ -279,7 +278,7 @@ in {
           };
           format = "${icon "pulseaudio" "{icon}"} {volume}%";
           format-bluetooth = "${icon "pulseaudio" ""} {volume}%";
-          format-muted = "${icon "pulseaudio" "󰝟"}";
+          format-muted = "󰝟";
           format-icons = {
             headphones = "";
             default = [
@@ -299,7 +298,7 @@ in {
             awk '{
               print $1
               print $1 "%"
-              print ($1 >= ${toString criticalUsage} ? "critical" : "normal")
+              print ($1 >= 80 ? "critical" : "normal")
               exit
             }' /sys/class/hwmon/hwmon*/device/gpu_busy_percent
           '';
@@ -314,7 +313,7 @@ in {
         };
 
         "cpu" = {
-          states.critical = criticalUsage;
+          states.critical = 80;
           interval = 1;
           format = "${icon "cpu" ""} {usage:2}%";
         };
@@ -343,7 +342,7 @@ in {
         "battery" = {
           interval = 1;
           states = {
-            good = 95;
+            good = 70;
             warning = 30;
             critical = 15;
           };
@@ -385,7 +384,7 @@ in {
         };
 
         "disk" = {
-          states.critical = criticalUsage;
+          states.critical = 80;
           interval = 60;
           format = "${icon "disk" "󰋊"} {percentage_used:2}%";
         };
@@ -443,12 +442,9 @@ in {
         padding: 0 15px;
       }
 
-      #workspaces, #hardware, #power, #session {
-        padding: 0 6px;
-      }
-
-      /* Keep the top two pixels inside each module's pointer area. */
-      #hardware, #power, #tray, #session {
+      /* Let the outer buttons own the end padding so their highlights reach the edge. */
+      #workspaces, #hardware, #power, #tray, #session {
+        padding: 0;
         border: none;
         box-shadow: inset 0 0 0 2px @outline;
       }
@@ -469,6 +465,10 @@ in {
         transition: padding 250ms cubic-bezier(.44, 1.43, .56, 1.37);
       }
 
+      /* Only idle workspaces need extra space at the ends. */
+      #workspaces button:first-child { padding-left: 8px; }
+      #workspaces button:last-child { padding-right: 8px; }
+
       #workspaces button.focused, #workspaces button:hover {
         background: @accent;
         color: #000000;
@@ -481,6 +481,8 @@ in {
         border-radius: 20px;
         padding: 0 2px;
       }
+      #tray widget:first-child > image { padding-left: 17px; }
+      #tray widget:last-child > image { padding-right: 17px; }
       #tray widget:hover > image { background-color: ${mauve}; }
 
       #title:hover, #clock:hover { background: ${foreground}; }
@@ -497,6 +499,13 @@ in {
       #battery, #custom-power-usage, #session .module {
         padding: 2px 12px;
         border-radius: 20px;
+      }
+
+      #hardware > :first-child .module, #power > :first-child .module, #session > :first-child .module {
+        padding-left: 18px;
+      }
+      #hardware > :last-child .module, #power > :last-child .module, #session > :last-child .module {
+        padding-right: 18px;
       }
 
       #session .module, #idle_inhibitor, #custom-notification {
@@ -527,6 +536,9 @@ in {
         border-color: @accent;
         padding-right: 5px;
       }
+
+      /* A transparent icon without trailing text can also hide the next module's icon. */
+      #pulseaudio.muted { color: ${statusColors.pulseaudio}; text-shadow: none; }
 
       ${lib.concatStringsSep "\n" (lib.mapAttrsToList buttonStyle (statusColors // drawerColors))}
 

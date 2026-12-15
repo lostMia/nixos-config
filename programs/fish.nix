@@ -63,6 +63,7 @@
       "gs" = "git status";
       "menu" = "bash ~/.config/nixos/scripts/menu.sh";
       "nix-cleanup" = "~/.config/nixos/scripts/cleanup.sh";
+      "weather" = "nix-weather -c ~/.config/nixos -n ming";
       "wsetup" = "~/.config/nixos/scripts/wsetup.sh";
     };
 
