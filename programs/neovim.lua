@@ -30,7 +30,13 @@ local header = cat:gsub("[^\n]+", function(line) return ("%-25s"):format(line) e
 require("lazy").setup({
   { "AstroNvim/AstroNvim", version = "^7", import = "astronvim.plugins" },
 
-  { "AstroNvim/astrocore", opts = { mappings = { n = bone, x = bone, s = bone } } },
+  {
+    "AstroNvim/astrocore",
+    opts = {
+      options = { opt = { wrap = true } },
+      mappings = { n = bone, x = bone, s = bone },
+    },
+  },
 
   { "AstroNvim/astroui", opts = { colorscheme = "monokai-pro" } },
 
