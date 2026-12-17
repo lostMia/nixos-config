@@ -126,7 +126,6 @@
         "-g"
         "--short-nix"
         "--header"
-        "--hyperlink=auto"
       ];
     };
   };
