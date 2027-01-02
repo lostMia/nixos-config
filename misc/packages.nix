@@ -136,6 +136,7 @@
     ripgrep
     unstable.ventoy
     pamixer
+    dust
   ];
 
   environment.unixODBCDrivers = with pkgs.unixodbcDrivers; [
